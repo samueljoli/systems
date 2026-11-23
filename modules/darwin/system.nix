@@ -47,6 +47,7 @@
 
   environment.systemPackages = with pkgs; [
     home-manager
+    inputs.cliamp.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   fonts.packages = with pkgs; [
