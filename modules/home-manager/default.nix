@@ -4,6 +4,7 @@
   username,
   system,
   config,
+  lib,
   ...
 }:
 {
@@ -21,6 +22,7 @@
     stateVersion = "23.11";
 
     packages = import ./packages { inherit pkgs; } ++ [
+      pkgs.obsidian
       inputs.baouncer.packages.${system}.default
       inputs.kopye.packages.${system}.default
       inputs.achitek.packages.${system}.default
@@ -34,7 +36,12 @@
       inputs.neovim-nightly-overlay.overlays.default
     ];
     config = {
-      allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) [ "claude-code" ];
+      allowUnfreePredicate =
+        pkg:
+        builtins.elem (pkgs.lib.getName pkg) [
+          "claude-code"
+          "obsidian"
+        ];
     };
   };
 
@@ -43,6 +50,10 @@
     inherit inputs;
     inherit system;
   };
+
+  home.activation.createObsidianVault = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    $DRY_RUN_CMD mkdir -p "$HOME/Desktop/Obsidian"
+  '';
 
   home.file = {
     ".config/ghostty/config".source = ./programs/ghostty/config;
