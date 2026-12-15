@@ -11,6 +11,7 @@ let
     "rustaceanvim.lua"
     "options.lua"
     "keymaps.lua"
+    "rex-navigator.lua"
     "lsp.lua"
     "achitek.lua"
     "octo.lua"

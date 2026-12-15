@@ -7,6 +7,14 @@
   lib,
   ...
 }:
+let
+  rexNavigatorSource = pkgs.fetchFromGitHub {
+    owner = "baggiponte";
+    repo = "rex-navigator.nvim";
+    rev = "f119e181a27030efda5a167e46fb58de4201ccbe";
+    sha256 = "sha256-P+4IDFWcKsQe/UGX/eZqBAjQaodAtI7gqwHwYA4Xu+E=";
+  };
+in
 {
   home = {
     username = username;
@@ -58,6 +66,7 @@
   home.file = {
     ".config/ghostty/config".source = ./programs/ghostty/config;
     ".config/rex/init.lua".source = ./programs/rex/init.lua;
+    ".config/rex/rex-navigator.lua".source = "${rexNavigatorSource}/rex/navigator.lua";
     ".agents/skills" = {
       source = "${inputs.agent-skills}/skills";
       recursive = true;

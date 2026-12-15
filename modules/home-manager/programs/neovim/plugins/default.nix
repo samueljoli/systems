@@ -728,6 +728,15 @@ let
       sha256 = "sha256-lxxAjZ1z9zrtSjskNzRMGD1Fy60BPR1ZcS9dktrqzWE=";
     };
   };
+  rex-navigator-nvim = pkgs.vimUtils.buildVimPlugin {
+    name = "baggiponte/rex-navigator.nvim";
+    src = pkgs.fetchFromGitHub {
+      owner = "baggiponte";
+      repo = "rex-navigator.nvim";
+      rev = "f119e181a27030efda5a167e46fb58de4201ccbe";
+      sha256 = "sha256-P+4IDFWcKsQe/UGX/eZqBAjQaodAtI7gqwHwYA4Xu+E=";
+    };
+  };
   #  = pkgs.vimUtils.buildVimPlugin {
   #   name = "";
   #   src = pkgs.fetchFromGitHub {
@@ -758,6 +767,7 @@ let
     grug-far-nvim
     gruvbox-nvim
     render-markdown-nvim
+    rex-navigator-nvim
     heirline-components-nvim
     heirline-nvim
     hop-nvim
