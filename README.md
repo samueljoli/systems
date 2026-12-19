@@ -95,6 +95,26 @@ language servers, formatters, and command-line tools used by the configuration.
 The Home Manager configuration and the standalone package share the same Lua and
 plugin definitions.
 
+## Updating agent skills
+
+Agent skills are installed from the pinned `agent-skills` flake input into
+`~/.agents/skills`.
+
+After adding or changing skills in the skills repository, update the input and
+apply the Home Manager configuration:
+
+```bash
+nix flake lock --update-input agent-skills
+home-manager switch --flake .
+```
+
+Commit the updated `flake.lock` so other machines use the same skill revision:
+
+```bash
+git add flake.lock
+git commit -m "Update agent skills"
+```
+
 ## Development environment
 
 This repository uses [direnv](https://direnv.net/) to load the Nix development shell automatically through `.envrc`.
